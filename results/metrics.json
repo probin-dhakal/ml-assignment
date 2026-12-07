@@ -1,0 +1,95 @@
+{
+  "run_name": "full",
+  "is_smoke_test": false,
+  "model_path": "models/best_model.keras",
+  "test_images": 1600,
+  "accuracy": 0.700625,
+  "balanced_accuracy": 0.700625,
+  "precision_macro": 0.7422016829748221,
+  "recall_macro": 0.700625,
+  "f1_macro": 0.6652866614855956,
+  "precision_weighted": 0.7422016829748221,
+  "recall_weighted": 0.700625,
+  "f1_weighted": 0.6652866614855956,
+  "cohen_kappa": 0.6008333333333333,
+  "matthews_corrcoef": 0.6298123917578348,
+  "log_loss": 1.0901223421096802,
+  "roc_auc_macro_ovr": 0.9156869791666666,
+  "roc_auc_per_class": {
+    "glioma": 0.8778666666666668,
+    "meningioma": 0.8492625,
+    "notumor": 0.9517270833333333,
+    "pituitary": 0.9838916666666665,
+    "micro_average": 0.8949339843749999
+  },
+  "per_class": {
+    "glioma": {
+      "precision": 0.8666666666666667,
+      "recall": 0.65,
+      "f1-score": 0.7428571428571429,
+      "support": 400.0
+    },
+    "meningioma": {
+      "precision": 0.7851239669421488,
+      "recall": 0.2375,
+      "f1-score": 0.3646833013435701,
+      "support": 400.0
+    },
+    "notumor": {
+      "precision": 0.7229862475442044,
+      "recall": 0.92,
+      "f1-score": 0.8096809680968097,
+      "support": 400.0
+    },
+    "pituitary": {
+      "precision": 0.5940298507462687,
+      "recall": 0.995,
+      "f1-score": 0.7439252336448599,
+      "support": 400.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      260,
+      26,
+      55,
+      59
+    ],
+    [
+      26,
+      95,
+      86,
+      193
+    ],
+    [
+      12,
+      0,
+      368,
+      20
+    ],
+    [
+      2,
+      0,
+      0,
+      398
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "misclassified": 479,
+  "inference_seconds": 28.21,
+  "subgroup_analysis": {
+    "test_images_with_near_duplicate_in_original_training_folder": {
+      "count": 801,
+      "accuracy": 0.7715355805243446
+    },
+    "test_images_without_near_duplicate": {
+      "count": 799,
+      "accuracy": 0.6295369211514393
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "dataset_root": "dataset",
+  "train_dir": "dataset/Training",
+  "test_dir": "dataset/Testing",
+  "class_folders": {
+    "glioma": "glioma",
+    "meningioma": "meningioma",
+    "notumor": "notumor",
+    "pituitary": "pituitary"
+  },
+  "class_to_index": {
+    "glioma": 0,
+    "meningioma": 1,
+    "notumor": 2,
+    "pituitary": 3
+  },
+  "total_images": 7200,
+  "official_train_images": 5600,
+  "official_test_images": 1600,
+  "official_per_class": {
+    "glioma": {
+      "test": 400,
+      "train": 1400
+    },
+    "meningioma": {
+      "test": 400,
+      "train": 1400
+    },
+    "notumor": {
+      "test": 400,
+      "train": 1400
+    },
+    "pituitary": {
+      "test": 400,
+      "train": 1400
+    }
+  },
+  "final_subset_counts": {
+    "train": 3305,
+    "val": 551,
+    "test": 1600,
+    "excluded": 1744
+  },
+  "final_per_class": {
+    "Glioma": {
+      "train": 1070,
+      "val": 178,
+      "test": 400,
+      "excluded": 152
+    },
+    "Meningioma": {
+      "train": 1045,
+      "val": 174,
+      "test": 400,
+      "excluded": 181
+    },
+    "No Tumor": {
+      "train": 392,
+      "val": 66,
+      "test": 400,
+      "excluded": 942
+    },
+    "Pituitary": {
+      "train": 798,
+      "val": 133,
+      "test": 400,
+      "excluded": 469
+    }
+  },
+  "file_extensions": {
+    ".jpg": 7200
+  },
+  "image_formats": {
+    "JPEG": 7196,
+    "PNG": 4
+  },
+  "color_modes": {
+    "RGB": 4129,
+    "L": 3067,
+    "RGBA": 3,
+    "P": 1
+  },
+  "corrupted_images": 0,
+  "corrupted_files": [],
+  "non_image_files_ignored": 0,
+  "dimensions": {
+    "unique_sizes": 447,
+    "width_min": 150,
+    "width_max": 1375,
+    "width_mean": 453.30291666666665,
+    "height_min": 167,
+    "height_max": 1446,
+    "height_mean": 456.89916666666664,
+    "most_common_sizes": [
+      {
+        "width": 512,
+        "height": 512,
+        "count": 5014
+      },
+      {
+        "width": 225,
+        "height": 225,
+        "count": 338
+      },
+      {
+        "width": 630,
+        "height": 630,
+        "count": 90
+      },
+      {
+        "width": 201,
+        "height": 251,
+        "count": 57
+      },
+      {
+        "width": 228,
+        "height": 221,
+        "count": 51
+      }
+    ]
+  },
+  "duplicates": {
+    "near_duplicate_method": "candidate pairs with 64-bit perceptual-hash (pHash) Hamming distance <= 8, verified by normalised cross-correlation of 64x64 grayscale thumbnails >= 0.93; exact (MD5) duplicates always included",
+    "candidate_pairs_phash": 14853,
+    "exact": {
+      "groups_with_duplicates": 153,
+      "images_in_duplicate_groups": 340,
+      "redundant_copies": 187,
+      "within_train_groups": 138,
+      "within_test_groups": 15,
+      "cross_train_test_groups": 0,
+      "groups_with_conflicting_labels": 0,
+      "train_images_overlapping_test": 0,
+      "test_images_overlapping_train": 0
+    },
+    "near": {
+      "groups_with_duplicates": 1084,
+      "images_in_duplicate_groups": 3906,
+      "redundant_copies": 2822,
+      "within_train_groups": 470,
+      "within_test_groups": 50,
+      "cross_train_test_groups": 564,
+      "groups_with_conflicting_labels": 3,
+      "train_images_overlapping_test": 1619,
+      "test_images_overlapping_train": 801
+    },
+    "near_pairs_total": 7380,
+    "near_pairs_cross_split": 2587
+  },
+  "exclusions": {
+    "train image (near-)duplicates a test image": 1619,
+    "exact duplicate inside training set (one copy kept)": 125
+  },
+  "split_policy": {
+    "validation_split": 0.15,
+    "method": "StratifiedGroupKFold on the cleaned official training set; groups = near-duplicate clusters",
+    "seed": 42,
+    "remove_train_test_overlap": true,
+    "remove_conflicting_labels": true,
+    "deduplicate_train": true,
+    "test_set": "official Testing folder, used unchanged (corrupted files only excluded)"
+  }
+}

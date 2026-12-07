@@ -1,0 +1,205 @@
+[10:02:56] INFO - Run 'full' -> outputs in .
+[10:02:56] INFO - Dataset discovered at dataset (train=Training, test=Testing)
+[10:02:56] INFO - Using cached image audit (results/dataset_analysis/image_audit.csv)
+[10:02:59] INFO - Near-duplicate candidates (pHash<=8): 14853, verified (NCC>=0.93): 7380
+[10:02:59] INFO - Split sizes: train=3305, val=551, test=1600 (excluded=1744)
+[10:02:59] INFO - Training class counts {'glioma': 1070, 'meningioma': 1045, 'notumor': 392, 'pituitary': 798} (max/min ratio 2.730) -> class weights ON
+[10:03:00] INFO - Model: "BrainTumorCNN"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ mri_input (InputLayer)          │ (None, 224, 224, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block1_1_conv (Conv2D)          │ (None, 224, 224, 32)   │           864 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block1_1_bn                     │ (None, 224, 224, 32)   │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block1_1_relu (ReLU)            │ (None, 224, 224, 32)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block1_pool (MaxPooling2D)      │ (None, 112, 112, 32)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block2_1_conv (Conv2D)          │ (None, 112, 112, 64)   │        18,432 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block2_1_bn                     │ (None, 112, 112, 64)   │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block2_1_relu (ReLU)            │ (None, 112, 112, 64)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block2_2_conv (Conv2D)          │ (None, 112, 112, 64)   │        36,864 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block2_2_bn                     │ (None, 112, 112, 64)   │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block2_2_relu (ReLU)            │ (None, 112, 112, 64)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block2_pool (MaxPooling2D)      │ (None, 56, 56, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block2_spatial_dropout          │ (None, 56, 56, 64)     │             0 │
+│ (SpatialDropout2D)              │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block3_1_conv (Conv2D)          │ (None, 56, 56, 128)    │        73,728 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block3_1_bn                     │ (None, 56, 56, 128)    │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block3_1_relu (ReLU)            │ (None, 56, 56, 128)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block3_2_conv (Conv2D)          │ (None, 56, 56, 128)    │       147,456 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block3_2_bn                     │ (None, 56, 56, 128)    │           512 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block3_2_relu (ReLU)            │ (None, 56, 56, 128)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block3_pool (MaxPooling2D)      │ (None, 28, 28, 128)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block3_spatial_dropout          │ (None, 28, 28, 128)    │             0 │
+│ (SpatialDropout2D)              │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block4_1_conv (Conv2D)          │ (None, 28, 28, 256)    │       294,912 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block4_1_bn                     │ (None, 28, 28, 256)    │         1,024 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block4_1_relu (ReLU)            │ (None, 28, 28, 256)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block4_2_conv (Conv2D)          │ (None, 28, 28, 256)    │       589,824 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block4_2_bn                     │ (None, 28, 28, 256)    │         1,024 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block4_2_relu (ReLU)            │ (None, 28, 28, 256)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block4_pool (MaxPooling2D)      │ (None, 14, 14, 256)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ block4_spatial_dropout          │ (None, 14, 14, 256)    │             0 │
+│ (SpatialDropout2D)              │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_avg_pool                 │ (None, 256)            │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ fc1 (Dense)                     │ (None, 256)            │        65,536 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ fc1_bn (BatchNormalization)     │ (None, 256)            │         1,024 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ fc1_relu (ReLU)                 │ (None, 256)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ fc1_dropout (Dropout)           │ (None, 256)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ predictions (Dense)             │ (None, 4)              │         1,028 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 1,233,380 (4.70 MB)
+ Trainable params: 1,231,012 (4.70 MB)
+ Non-trainable params: 2,368 (9.25 KB)
+
+[10:03:00] INFO - Keras plot_model skipped (ImportError); matplotlib diagram was generated instead.
+/Users/probindhakal/Desktop/ml-project/.venv/lib/python3.11/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/40
+
+Epoch 1: val_loss improved from None to 1.73882, saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+
+Epoch 1: finished saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+104/104 - 226s - 2s/step - accuracy: 0.5304 - loss: 1.3010 - val_accuracy: 0.3993 - val_loss: 1.7388 - learning_rate: 0.0010
+Epoch 2/40
+
+Epoch 2: val_loss did not improve from 1.73882
+104/104 - 238s - 2s/step - accuracy: 0.6027 - loss: 1.1677 - val_accuracy: 0.4083 - val_loss: 2.5761 - learning_rate: 0.0010
+Epoch 3/40
+
+Epoch 3: val_loss did not improve from 1.73882
+104/104 - 250s - 2s/step - accuracy: 0.6357 - loss: 1.0864 - val_accuracy: 0.4828 - val_loss: 1.7599 - learning_rate: 0.0010
+Epoch 4/40
+
+Epoch 4: val_loss improved from 1.73882 to 1.44898, saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+
+Epoch 4: finished saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+104/104 - 258s - 2s/step - accuracy: 0.6669 - loss: 0.9905 - val_accuracy: 0.4882 - val_loss: 1.4490 - learning_rate: 0.0010
+Epoch 5/40
+
+Epoch 5: val_loss improved from 1.44898 to 0.94370, saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+
+Epoch 5: finished saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+104/104 - 286s - 3s/step - accuracy: 0.6629 - loss: 0.9836 - val_accuracy: 0.7096 - val_loss: 0.9437 - learning_rate: 0.0010
+Epoch 6/40
+
+Epoch 6: val_loss did not improve from 0.94370
+104/104 - 257s - 2s/step - accuracy: 0.6762 - loss: 0.9570 - val_accuracy: 0.5662 - val_loss: 1.3638 - learning_rate: 0.0010
+Epoch 7/40
+
+Epoch 7: val_loss improved from 0.94370 to 0.94216, saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+
+Epoch 7: finished saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+104/104 - 264s - 3s/step - accuracy: 0.7280 - loss: 0.8557 - val_accuracy: 0.6679 - val_loss: 0.9422 - learning_rate: 0.0010
+Epoch 8/40
+
+Epoch 8: val_loss did not improve from 0.94216
+104/104 - 271s - 3s/step - accuracy: 0.7222 - loss: 0.8545 - val_accuracy: 0.4102 - val_loss: 2.4375 - learning_rate: 0.0010
+Epoch 9/40
+
+Epoch 9: val_loss improved from 0.94216 to 0.82419, saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+
+Epoch 9: finished saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+104/104 - 268s - 3s/step - accuracy: 0.7413 - loss: 0.8361 - val_accuracy: 0.7368 - val_loss: 0.8242 - learning_rate: 0.0010
+Epoch 10/40
+
+Epoch 10: val_loss did not improve from 0.82419
+104/104 - 275s - 3s/step - accuracy: 0.7613 - loss: 0.7821 - val_accuracy: 0.6388 - val_loss: 1.1225 - learning_rate: 0.0010
+Epoch 11/40
+
+Epoch 11: val_loss did not improve from 0.82419
+104/104 - 290s - 3s/step - accuracy: 0.7616 - loss: 0.7642 - val_accuracy: 0.3394 - val_loss: 2.5392 - learning_rate: 0.0010
+Epoch 12/40
+
+Epoch 12: val_loss did not improve from 0.82419
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0003000000142492354.
+104/104 - 279s - 3s/step - accuracy: 0.7719 - loss: 0.7258 - val_accuracy: 0.5354 - val_loss: 1.5685 - learning_rate: 0.0010
+Epoch 13/40
+
+Epoch 13: val_loss improved from 0.82419 to 0.79610, saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+
+Epoch 13: finished saving model to /Users/probindhakal/Desktop/ml-project/models/best_model.keras
+104/104 - 283s - 3s/step - accuracy: 0.7973 - loss: 0.6552 - val_accuracy: 0.7514 - val_loss: 0.7961 - learning_rate: 3.0000e-04
+Epoch 14/40
+
+Epoch 14: val_loss did not improve from 0.79610
+104/104 - 282s - 3s/step - accuracy: 0.8124 - loss: 0.6338 - val_accuracy: 0.7114 - val_loss: 0.8456 - learning_rate: 3.0000e-04
+Epoch 15/40
+
+Epoch 15: val_loss did not improve from 0.79610
+104/104 - 281s - 3s/step - accuracy: 0.8163 - loss: 0.6306 - val_accuracy: 0.6933 - val_loss: 0.9406 - learning_rate: 3.0000e-04
+Epoch 16/40
+
+Epoch 16: val_loss did not improve from 0.79610
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 9.000000427477062e-05.
+104/104 - 277s - 3s/step - accuracy: 0.8188 - loss: 0.6198 - val_accuracy: 0.6987 - val_loss: 0.9579 - learning_rate: 3.0000e-04
+Epoch 17/40
+
+Epoch 17: val_loss did not improve from 0.79610
+104/104 - 250s - 2s/step - accuracy: 0.8284 - loss: 0.5951 - val_accuracy: 0.7205 - val_loss: 0.8964 - learning_rate: 9.0000e-05
+Epoch 18/40
+
+Epoch 18: val_loss did not improve from 0.79610
+104/104 - 743s - 7s/step - accuracy: 0.8336 - loss: 0.5782 - val_accuracy: 0.6878 - val_loss: 1.0322 - learning_rate: 9.0000e-05
+Epoch 19/40
+
+Epoch 19: val_loss did not improve from 0.79610
+
+Epoch 19: ReduceLROnPlateau reducing learning rate to 2.700000040931627e-05.
+104/104 - 1416s - 14s/step - accuracy: 0.8430 - loss: 0.5561 - val_accuracy: 0.7096 - val_loss: 0.9354 - learning_rate: 9.0000e-05
+Epoch 20/40
+
+Epoch 20: val_loss did not improve from 0.79610
+104/104 - 212s - 2s/step - accuracy: 0.8451 - loss: 0.5679 - val_accuracy: 0.7169 - val_loss: 0.9430 - learning_rate: 2.7000e-05
+Epoch 21/40
+
+Epoch 21: val_loss did not improve from 0.79610
+104/104 - 292s - 3s/step - accuracy: 0.8427 - loss: 0.5549 - val_accuracy: 0.7024 - val_loss: 0.9685 - learning_rate: 2.7000e-05
+Epoch 21: early stopping
+Restoring model weights from the end of the best epoch: 13.
+[12:02:59] INFO - Training finished in 5481.3 s
+[12:03:00] INFO - Reloaded best model verified (max |p_reloaded - p_in_memory| = 0.00e+00)
+[12:03:00] INFO - Best epoch 13: val_loss=0.7961 val_acc=0.7514

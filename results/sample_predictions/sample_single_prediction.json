@@ -1,0 +1,39 @@
+{
+  "image": "dataset/Testing/pituitary/Te-pi_1.jpg",
+  "predicted_class": "pituitary",
+  "predicted_display_name": "Pituitary",
+  "confidence": 0.9900569319725037,
+  "probabilities": {
+    "glioma": 0.0009621779317967594,
+    "meningioma": 0.00831702258437872,
+    "notumor": 0.000663910002913326,
+    "pituitary": 0.9900569319725037
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "class": "pituitary",
+      "display_name": "Pituitary",
+      "probability": 0.9900569319725037
+    },
+    {
+      "rank": 2,
+      "class": "meningioma",
+      "display_name": "Meningioma",
+      "probability": 0.00831702258437872
+    },
+    {
+      "rank": 3,
+      "class": "glioma",
+      "display_name": "Glioma",
+      "probability": 0.0009621779317967594
+    },
+    {
+      "rank": 4,
+      "class": "notumor",
+      "display_name": "No Tumor",
+      "probability": 0.000663910002913326
+    }
+  ],
+  "disclaimer": "Research prototype output - NOT a medical diagnosis. Consult a qualified radiologist / physician for clinical interpretation."
+}

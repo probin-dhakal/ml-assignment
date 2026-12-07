@@ -1,0 +1,62 @@
+{
+  "dataset_dir": null,
+  "image_size": [
+    224,
+    224
+  ],
+  "channels": 3,
+  "validation_split": 0.15,
+  "phash_candidate_threshold": 8,
+  "ncc_threshold": 0.93,
+  "ncc_thumbnail_size": 64,
+  "remove_train_test_overlap": true,
+  "remove_conflicting_labels": true,
+  "deduplicate_train": true,
+  "aug_rotation_degrees": 10.0,
+  "aug_zoom": 0.1,
+  "aug_shift": 0.08,
+  "aug_horizontal_flip": true,
+  "aug_brightness": 0.1,
+  "aug_contrast": 0.1,
+  "conv_filters": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "convs_per_block": [
+    1,
+    2,
+    2,
+    2
+  ],
+  "kernel_size": 3,
+  "dense_units": 256,
+  "dropout_rate": 0.5,
+  "spatial_dropout": 0.1,
+  "l2_weight_decay": 0.0001,
+  "batch_size": 32,
+  "epochs": 40,
+  "learning_rate": 0.001,
+  "early_stopping_patience": 8,
+  "reduce_lr_patience": 3,
+  "reduce_lr_factor": 0.3,
+  "min_learning_rate": 1e-06,
+  "class_weight_mode": "auto",
+  "class_imbalance_threshold": 1.2,
+  "seed": 42,
+  "run_name": "full",
+  "max_images_per_class": null,
+  "output_root": ".",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "class_names": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ]
+}

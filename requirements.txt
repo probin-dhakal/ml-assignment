@@ -1,0 +1,13 @@
+# Core deep-learning stack (tested with Python 3.11 on macOS / Apple Silicon)
+tensorflow>=2.16,<2.21
+numpy>=1.26,<2.2
+pandas>=2.1
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.4
+pillow>=10.0
+opencv-python-headless>=4.9
+imagehash>=4.3
+pydot>=2.0
+# Notebook support (optional, for notebooks/exploratory_analysis.ipynb)
+nbformat>=5.9

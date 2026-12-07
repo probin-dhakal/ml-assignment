@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Smoke-test outputs (pipeline checks, not experimental results)
+smoke_test/
+
+# Large / regenerable artefacts
+*.zip

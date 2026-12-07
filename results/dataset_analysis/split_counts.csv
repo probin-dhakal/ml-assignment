@@ -1,0 +1,6 @@
+,train,val,test,excluded
+Glioma,1070,178,400,152
+Meningioma,1045,174,400,181
+No Tumor,392,66,400,942
+Pituitary,798,133,400,469
+Total,3305,551,1600,1744

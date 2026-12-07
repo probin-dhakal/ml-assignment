@@ -1,0 +1,50 @@
+{
+  "parameters": {
+    "trainable": 1231012,
+    "non_trainable": 2368,
+    "total": 1233380
+  },
+  "gradcam_layer": "block4_2_relu",
+  "blocks": [
+    {
+      "block": "mri_input",
+      "output_shape": "224x224x3",
+      "params": 0
+    },
+    {
+      "block": "block1",
+      "output_shape": "112x112x32",
+      "params": 992
+    },
+    {
+      "block": "block2",
+      "output_shape": "56x56x64",
+      "params": 55808
+    },
+    {
+      "block": "block3",
+      "output_shape": "28x28x128",
+      "params": 222208
+    },
+    {
+      "block": "block4",
+      "output_shape": "14x14x256",
+      "params": 886784
+    },
+    {
+      "block": "global_avg_pool",
+      "output_shape": "256",
+      "params": 0
+    },
+    {
+      "block": "fc1",
+      "output_shape": "256",
+      "params": 66560
+    },
+    {
+      "block": "predictions",
+      "output_shape": "4",
+      "params": 1028
+    }
+  ]
+}
